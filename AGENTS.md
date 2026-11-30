@@ -30,6 +30,7 @@ npm run format:check  # verifica a formatação sem alterar arquivos
 
 - **ESLint** configurado em `eslint.config.mjs` com `eslint-config-next/core-web-vitals`, seguindo a documentação oficial do Next.js. O `eslint-config-prettier` desativa as regras de estilo que conflitam com o Prettier.
 - **Prettier** com a configuração padrão (`.prettierrc` vazio). Arquivos ignorados ficam em `.prettierignore`.
+- **Husky** + **lint-staged** rodam um hook de `pre-commit` (`.husky/pre-commit`) sobre os arquivos em stage: `eslint` seguido de `prettier --write` nos arquivos JS, e `prettier --write --ignore-unknown` nos demais. A configuração do lint-staged fica no `package.json`. O hook é instalado pelo script `prepare` ao rodar `npm install`.
 - Ao terminar uma alteração, rode `npm run lint` e `npm run format:check`; os dois devem passar sem erros.
 - Não formate `.agents/` nem `.claude/`: são skills de terceiros controladas pelo `skills-lock.json`.
 - O `eslint-config-next` deve ter a mesma versão do `next`. O ESLint está na versão 9 porque o ESLint 10 só é suportado a partir do `eslint-config-next` 16.4.
